@@ -30,40 +30,40 @@ return (
 export default HalamanProduk;
 //  fungsi getServerSideProps akan di pangglil setiap kali halaman ini diakses , dan akan mengambil data produk dari API sebelum merender halaman 
 {/digunakan server-side rendering/}
-// export async function getServerSideProps({ params }: { params: { produk: string } }) {
-//   const res = await fetch(`http://localhost:3000/api/produk/${params.produk}`);
-//   const respone = await res.json();
-//   //console.log("Data produk yang di ambil dari API:", respone);
-//   return {
-//     props: {
-//       product: respone.data, // pastikan untuk memberikan nilai default jika data tidak tersedia 
-//     },
-//   };
-// }
-{/digunakan static-site generation/}
-export async function getStaticPaths() {
-  const res = await fetch(`http://localhost:3000/api/produk`);
+export async function getServerSideProps({ params }: { params: { produk: string } }) {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/produk/${params.produk}`);
   const respone = await res.json();
-
-  const paths = respone.data.map((produk: ProductType) => ({
-    params: { produk: produk.id }
-
-  }))
-  //console.log("Paths yang dihasilkan produk :", paths); //debugging: tampilan paths yang dihasilkan 
+  //console.log("Data produk yang di ambil dari API:", respone);
   return {
-    paths,
-    fallback: false
-  }
+    props: {
+      product: respone.data, // pastikan untuk memberikan nilai default jika data tidak tersedia 
+    },
+  };
 }
-  export async function getStaticProps({ params }: { params: { produk: string } }) {
-    const res = await fetch(`http://localhost:3000/api/produk/${params.produk}`);
-    // const respone = await res.json();
-    const respone: { data: ProductType } = await res.json();
+// {/digunakan static-site generation/}
+// export async function getStaticPaths() {
+//   const res = await fetch(`http://localhost:3000/api/produk`);
+//   const respone = await res.json();
 
-    //comsole.log("data produk yang diambil dari API :", respone);
-    return {
-      props: {
-        product: respone.data,
-      },
-    };
-  }
+//   const paths = respone.data.map((produk: ProductType) => ({
+//     params: { produk: produk.id }
+
+//   }))
+//   //console.log("Paths yang dihasilkan produk :", paths); //debugging: tampilan paths yang dihasilkan 
+//   return {
+//     paths,
+//     fallback: false
+//   }
+// }
+//   export async function getStaticProps({ params }: { params: { produk: string } }) {
+//     const res = await fetch(`http://localhost:3000/api/produk/${params.produk}`);
+//     // const respone = await res.json();
+//     const respone: { data: ProductType } = await res.json();
+
+//     //comsole.log("data produk yang diambil dari API :", respone);
+//     return {
+//       props: {
+//         product: respone.data,
+//       },
+//     };
+//   }
